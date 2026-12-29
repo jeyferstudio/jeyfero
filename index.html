@@ -32,7 +32,6 @@
             tag: ['"Rock Salt"', 'cursive'],
             brutal: ['Anton', 'sans-serif'],
             mono: ['"Space Mono"', 'monospace'],
-            editorial: ['"Times New Roman"', 'Times', 'serif'],
           },
         },
       },
@@ -40,11 +39,19 @@
   </script>
 
   <style>
-    html, body {
-      background-color: #000000;
-      color: #f2f0eb;
-      font-family: 'Space Mono', monospace;
-      overflow-x: hidden;
+    /* Floating 3D Sticker Frame — Transparent floating layout */
+    .widget-3d {
+      border-radius: 9999px;
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .widget-3d.hero-widget {
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     /* Subtle film grain overlay */
@@ -117,19 +124,6 @@
     }
     .parallax-obj {
       will-change: transform;
-    }
-
-    /* Floating 3D Sticker Frame */
-    .widget-3d {
-      border-radius: 9999px;
-      background: rgba(10, 10, 15, 0.85);
-      border: 1px solid rgba(0, 43, 255, 0.45);
-      backdrop-filter: blur(8px);
-      overflow: hidden;
-    }
-    .widget-3d.hero-widget {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(0, 43, 255, 0.35);
     }
 
     /* Hero White Background Fade Overlay */
@@ -403,9 +397,17 @@
       animation: cloudDrift 20s ease-in-out infinite;
     }
     .music-img-frame {
-      background: rgba(14, 12, 18, 0.92);
-      border: 1px solid rgba(168, 85, 247, 0.48);
-      transition: border-color 0.35s ease;
+      background: #000000;
+      border: none;
+      box-shadow: 0 0 55px 30px #000000;
+      position: relative;
+    }
+    .music-img-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.72) 82%, #000000 100%);
     }
     .music-img-frame:hover {
       border-color: rgba(216, 180, 254, 0.95);
@@ -452,8 +454,8 @@
   <!-- SCROLL-WALKING AVATAR (Walks horizontally across bottom as you scroll) -->
   <div id="scrollWalker" class="fixed bottom-14 left-4 z-40 pointer-events-none transition-transform duration-150 ease-out">
     <div class="walker-bob">
-      <div class="widget-3d w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-[0_0_20px_rgba(0,43,255,0.45)]">
-        <img src="media/3d/avatar-walk.png.png" alt="Jeyfero 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      <div class="widget-3d w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+        <img src="media/3d/avatar-walk.png.png" alt="Jeyfero 3D" class="w-full h-full object-contain" onerror="this.classList.add('hidden');" />
       </div>
     </div>
   </div>
@@ -622,42 +624,40 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-14 font-mono">
         <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
           <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.height">Altura</span>
-          <span class="text-sm sm:text-base font-bold text-white block mt-1">1.78 m</span>
-          <span class="text-[9px] text-[#002BFF]">178 cm</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">1.79 m</span>
+          <span class="text-[9px] text-[#002BFF]">179 cm</span>
         </div>
         <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
           <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.weight">Peso</span>
           <span class="text-sm sm:text-base font-bold text-white block mt-1">55 kg</span>
         </div>
         <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
-          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.top">Camisa</span>
-          <span class="text-sm sm:text-base font-bold text-white block mt-1">S</span>
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.size">Talla</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">30</span>
         </div>
         <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
-          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.pants">Pantalón</span>
-          <span class="text-sm sm:text-base font-bold text-white block mt-1">28</span>
-        </div>
-        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
-          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.shoes">Calzado</span>
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.shoes">Zapatos</span>
           <span class="text-sm sm:text-base font-bold text-white block mt-1">37</span>
         </div>
         <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
           <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.skin">Tez</span>
           <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.skinVal">Blanca</span>
         </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.eyes">Ojos</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.eyesVal">Cafés</span>
+        </div>
         <div class="bg-[#002BFF] border border-[#002BFF] p-3.5 text-center col-span-2 sm:col-span-1">
-          <span class="block text-[9px] text-white/80 uppercase tracking-widest" data-i18n="stat.profile">Perfil</span>
-          <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.profileVal">Joven</span>
+          <span class="block text-[9px] text-white/80 uppercase tracking-widest" data-i18n="stat.hair">Cabello</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.hairVal">Negro</span>
         </div>
       </div>
 
-      <div id="polaroidsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-center justify-items-center py-4"></div>
-
-      <div class="mt-12 text-center">
-        <p class="inline-block border-2 border-[#002BFF] bg-[#002BFF]/15 px-6 py-3 font-mono text-xs sm:text-sm text-zinc-100" data-i18n="pol.note">
-          Si deseas conocer mi registro más natural, escríbeme y te envío polaroids cotidianas.
-        </p>
-      </div>
+      <!-- Polaroids Grid -->
+      <div id="polaroidsGrid" class="flex flex-wrap items-center justify-center gap-10 lg:gap-8"></div>
+      <p class="font-mono text-xs text-zinc-400 text-center mt-10" data-i18n="pol.note">
+        Si deseas conocer mi registro más natural, escríbeme y te envío polaroids cotidianas.
+      </p>
     </div>
   </section>
 
@@ -681,7 +681,7 @@
           ● EN VIVO · FOTO Y VIDEO
         </span>
         <p class="font-mono text-xs text-zinc-400 max-w-md sm:text-right" data-i18n="works.subtitle">
-          3 filas de celulares verticales con movimiento continuo independiente del scroll. Pasa el cursor sobre una fila para pausarla.
+          Pasa el cursor para pausar
         </p>
       </div>
     </div>
@@ -774,8 +774,9 @@
             <p data-i18n="music.s1.p4">Los lanzamientos son intencionales y se distribuyen a lo largo del tiempo. Su serie musical principal es Postales del Alma, concebida en múltiples volúmenes.</p>
           </div>
           <div class="md:col-span-5">
-            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
-              <video src="media/musica/sobre-proyecto.mp4.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline onerror="this.classList.add('hidden');"></video>
+            <div class="music-img-frame w-full flex items-center justify-center relative overflow-hidden" style="aspect-ratio: 1536 / 1024;">
+              <img src="media/musica/fragmento-emocion.png.webp" alt="Fragmentos de emoción" class="w-full h-full object-contain" onerror="this.classList.add('hidden');" />
+              <div class="music-img-vignette"></div>
             </div>
           </div>
         </div>
@@ -803,8 +804,9 @@
             <p data-i18n="music.s2.p3">Cada pieza funciona como una «postal»: una instantánea de un momento que contiene peso, memoria y significado.</p>
           </div>
           <div class="md:col-span-5">
-            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
-              <img src="media/musica/fragmento-emocion.png.webp" alt="Fragmentos de emoción" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            <div class="music-img-frame w-full flex items-center justify-center relative overflow-hidden" style="aspect-ratio: 1536 / 1024;">
+              <img src="media/musica/identidad-sonora.png.webp" alt="Identidad sonora" class="w-full h-full object-contain" onerror="this.classList.add('hidden');" />
+              <div class="music-img-vignette"></div>
             </div>
           </div>
         </div>
@@ -818,8 +820,9 @@
             <p data-i18n="music.s3.p2">Ningún género define por sí solo el proyecto. Las decisiones de producción priorizan la atmósfera, las texturas y el ritmo de desarrollo por encima de las fórmulas establecidas.</p>
           </div>
           <div class="md:col-span-5">
-            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
-              <img src="media/musica/identidad-sonora.png.webp" alt="Identidad sonora" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            <div class="music-img-frame w-full flex items-center justify-center relative overflow-hidden max-w-sm mx-auto" style="aspect-ratio: 1024 / 1535;">
+              <img src="media/musica/narrativa-evolucion.png.webp" alt="Una narrativa en evolución" class="w-full h-full object-contain" onerror="this.classList.add('hidden');" />
+              <div class="music-img-vignette"></div>
             </div>
           </div>
         </div>
@@ -967,18 +970,19 @@
         'pol.note': 'Si deseas conocer mi registro más natural, escríbeme y te envío polaroids cotidianas.',
         'stat.height': 'Altura',
         'stat.weight': 'Peso',
-        'stat.top': 'Camisa',
-        'stat.pants': 'Pantalón',
-        'stat.shoes': 'Calzado',
+        'stat.size': 'Talla',
+        'stat.shoes': 'Zapatos',
         'stat.skin': 'Tez',
         'stat.skinVal': 'Blanca',
-        'stat.profile': 'Perfil',
-        'stat.profileVal': 'Joven',
+        'stat.eyes': 'Ojos',
+        'stat.eyesVal': 'Cafés',
+        'stat.hair': 'Cabello',
+        'stat.hairVal': 'Negro',
         'works.kicker': '03 // archivo vertical',
         'works.title': 'Trabajos',
         'works.liveBadge': '● EN VIVO · FOTO Y VIDEO',
         'works.channelsLabel': 'ARCHIVOS // 08 PROYECTOS',
-        'works.subtitle': '3 filas de celulares verticales con movimiento continuo independiente del scroll. Pasa el cursor sobre una fila para pausarla.',
+        'works.subtitle': 'Pasa el cursor para pausar',
         'works.hint': 'Clic en un archivo para ver ficha técnica',
         'music.kicker': 'Universo Sonoro',
         'music.s1.title': 'Sobre el proyecto',
@@ -1042,18 +1046,19 @@
         'pol.note': 'If you would like to see my more natural profile, reach out and I will send everyday polaroids.',
         'stat.height': 'Height',
         'stat.weight': 'Weight',
-        'stat.top': 'Top',
-        'stat.pants': 'Pants',
+        'stat.size': 'Size',
         'stat.shoes': 'Shoes',
         'stat.skin': 'Skin',
         'stat.skinVal': 'Fair',
-        'stat.profile': 'Profile',
-        'stat.profileVal': 'Young',
+        'stat.eyes': 'Eyes',
+        'stat.eyesVal': 'Brown',
+        'stat.hair': 'Hair',
+        'stat.hairVal': 'Black',
         'works.kicker': '03 // vertical archive',
         'works.title': 'Works',
         'works.liveBadge': '● LIVE · PHOTO & VIDEO',
         'works.channelsLabel': 'FILES // 08 PROJECTS',
-        'works.subtitle': '3 rows of vertical phones moving continuously independent of scroll. Hover a row to pause it.',
+        'works.subtitle': 'Hover to pause',
         'works.hint': 'Click a file to view specs',
         'music.kicker': 'Sonic Universe',
         'music.s1.title': 'About the project',
@@ -1117,18 +1122,19 @@
         'pol.note': 'Pour découvrir un profil plus naturel, écrivez-moi et je vous enverrai des polaroids du quotidien.',
         'stat.height': 'Taille',
         'stat.weight': 'Poids',
-        'stat.top': 'Haut',
-        'stat.pants': 'Pantalon',
+        'stat.size': 'Taille (Pantalon)',
         'stat.shoes': 'Pointure',
         'stat.skin': 'Teint',
         'stat.skinVal': 'Clair',
-        'stat.profile': 'Profil',
-        'stat.profileVal': 'Jeune',
+        'stat.eyes': 'Yeux',
+        'stat.eyesVal': 'Marron',
+        'stat.hair': 'Cheveux',
+        'stat.hairVal': 'Noir',
         'works.kicker': '03 // archive verticale',
         'works.title': 'Travaux',
         'works.liveBadge': '● EN DIRECT · PHOTO & VIDÉO',
         'works.channelsLabel': 'FICHIERS // 08 PROJETS',
-        'works.subtitle': '3 rangées de téléphones verticaux en mouvement continu indépendant du scroll. Survolez une rangée pour la mettre en pause.',
+        'works.subtitle': 'Survolez pour mettre en pause',
         'works.hint': 'Cliquez sur un fichier pour voir la fiche',
         'music.kicker': 'Univers Sonore',
         'music.s1.title': 'À propos du projet',
@@ -1192,18 +1198,19 @@
         'pol.note': 'Se desideri vedere il mio lato più naturale, scrivimi e ti invierò polaroid quotidiane.',
         'stat.height': 'Altezza',
         'stat.weight': 'Peso',
-        'stat.top': 'Maglia',
-        'stat.pants': 'Pantaloni',
+        'stat.size': 'Taglia',
         'stat.shoes': 'Scarpe',
         'stat.skin': 'Carnagione',
         'stat.skinVal': 'Chiara',
-        'stat.profile': 'Profilo',
-        'stat.profileVal': 'Giovane',
+        'stat.eyes': 'Occhi',
+        'stat.eyesVal': 'Castani',
+        'stat.hair': 'Capelli',
+        'stat.hairVal': 'Neri',
         'works.kicker': '03 // archivio verticale',
         'works.title': 'Lavori',
         'works.liveBadge': '● IN DIRETTA · FOTO E VIDEO',
         'works.channelsLabel': 'FILE // 08 PROGETTI',
-        'works.subtitle': '3 file di telefoni verticali con movimento continuo indipendente dallo scroll. Passa il cursore su una fila per metterla in pausa.',
+        'works.subtitle': 'Passa il cursore per mettere in pausa',
         'works.hint': 'Clicca su un file per vedere i dettagli',
         'music.kicker': 'Universo Sonoro',
         'music.s1.title': 'Sul progetto',
@@ -1426,6 +1433,7 @@
     // Polaroids Renderer
     function renderPolaroids() {
       const grid = document.getElementById('polaroidsGrid');
+      if (!grid) return;
       grid.innerHTML = '';
       polaroidsData.forEach((p, idx) => {
         const card = document.createElement('div');
@@ -1459,8 +1467,8 @@
           <div class="dynamic-island"><span class="dynamic-island-cam"></span></div>
           <div class="iphone-glare"></div>
           ${w.isVideo
-            ? `<video src="${w.src}" class="w-full h-full object-cover" autoplay loop muted playsinline onerror="this.classList.add('hidden');"></video>`
-            : `<img src="${w.src}" alt="${w.project}" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />`
+            ? `<video src="${w.src}" class="w-full h-full object-cover work-video" preload="metadata" loop muted playsinline onerror="this.classList.add('hidden');"></video>`
+            : `<img src="${w.src}" alt="${w.project}" class="w-full h-full object-cover" loading="lazy" onerror="this.classList.add('hidden');" />`
           }
           <div class="absolute bottom-5 left-0 right-0 z-20 px-3 pointer-events-none">
             <div class="bg-black/65 backdrop-blur-sm border border-white/10 px-2.5 py-1.5 rounded-xl">
@@ -1475,15 +1483,24 @@
       return phone;
     }
 
+    const workVideoObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const vid = e.target;
+        if (e.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+    }, { threshold: 0.1 });
+
     function renderIphoneRows() {
       const r1 = document.getElementById('iphoneRow1');
-      const r2 = document.getElementById('iphoneRow2');
-      const r3 = document.getElementById('iphoneRow3');
-      [r1, r2, r3].forEach((r) => (r.innerHTML = ''));
+      if (!r1) return;
+      r1.innerHTML = '';
 
-      [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5].forEach((i) => r1.appendChild(buildIphoneCard(worksData[i])));
-      [4, 5, 6, 7, 0, 1, 4, 5, 6, 7, 0, 1].forEach((i) => r2.appendChild(buildIphoneCard(worksData[i])));
-      [2, 3, 6, 7, 1, 5, 2, 3, 6, 7, 1, 5].forEach((i) => r3.appendChild(buildIphoneCard(worksData[i])));
+      [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7].forEach((i) => r1.appendChild(buildIphoneCard(worksData[i])));
+      r1.querySelectorAll('video.work-video').forEach((v) => workVideoObs.observe(v));
       renderChannelStrip();
     }
 
