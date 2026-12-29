@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeyfero™ — Modelo, actor y productor.</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Expressive Graffiti + Editorial + Mono + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Rock+Salt&family=Rubik+Spray+Paint&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            electric: '#002BFF',
+            pygreen: '#00FF66',
+            backorange: '#FF6B00',
+            stormPurple: '#a855f7',
+            stormDeep: '#7e22ce',
+            offwhite: '#f2f0eb',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            spray: ['"Rubik Spray Paint"', 'cursive'],
+            marker: ['"Permanent Marker"', 'cursive'],
+            tag: ['"Rock Salt"', 'cursive'],
+            brutal: ['Anton', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            editorial: ['"Times New Roman"', 'Times', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #000000;
+      color: #f2f0eb;
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Centered Scroll Brand Header */
+    #scrollBrandHeader {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #scrollBrandHeader.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Graffiti Ink Drip & Spray Accents */
+    .ink-drip {
+      position: relative;
+      display: inline-block;
+    }
+    .ink-drip::after {
+      content: '';
+      position: absolute;
+      left: 14%;
+      bottom: -14px;
+      width: 6px;
+      height: 18px;
+      background: #002BFF;
+      border-radius: 0 0 999px 999px;
+      box-shadow: 28px -4px 0 -1px #002BFF, 62px 5px 0 1px #002BFF, 94px -2px 0 -1px #002BFF;
+      opacity: 0.9;
+    }
+
+    /* Floating 3D Widget Animations */
+    @keyframes float3d {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -14px, 0) rotate(4deg); }
+    }
+    @keyframes walkBounce {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    @keyframes pulseGreen {
+      0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 102, 0.45); }
+      50% { box-shadow: 0 0 28px rgba(0, 255, 102, 0.95); }
+    }
+    .luxury-float {
+      animation: float3d 5.4s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.22));
+    }
+    .luxury-float-dark {
+      animation: float3d 5.8s ease-in-out infinite;
+      filter: drop-shadow(0 16px 28px rgba(0, 43, 255, 0.35));
+    }
+    .walker-bob {
+      animation: walkBounce 0.85s ease-in-out infinite;
+    }
+    .btn-ready-green {
+      animation: pulseGreen 1.4s ease-in-out infinite;
+    }
+    .parallax-obj {
+      will-change: transform;
+    }
+
+    /* Floating 3D Sticker Frame */
+    .widget-3d {
+      border-radius: 9999px;
+      background: rgba(10, 10, 15, 0.85);
+      border: 1px solid rgba(0, 43, 255, 0.45);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+    .widget-3d.hero-widget {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 43, 255, 0.35);
+    }
+
+    /* Hero White Background Fade Overlay */
+    .hero-bg-fade {
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.86) 72%, #ffffff 100%);
+    }
+
+    /* Masking Tape */
+    .tape {
+      position: absolute;
+      width: 68px;
+      height: 20px;
+      background: rgba(242, 240, 235, 0.9);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+
+    /* Hacker / Python Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .py-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.15em;
+      background: #00FF66;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    /* Casting Board */
+    .casting-board {
+      background-color: #09090d;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .polaroid-card {
+      background: #f2f0eb;
+      color: #0a0a0d;
+      padding: 12px 12px 36px 12px;
+      border-radius: 2px;
+      box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-card:hover {
+      z-index: 30 !important;
+      transform: rotate(0deg) scale(1.05) translateY(-6px) !important;
+      box-shadow: 0 28px 60px -8px rgba(0, 43, 255, 0.6);
+    }
+
+    /* Dark Placeholder Backing */
+    .grunge-bg {
+      background-color: #09090d;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 12px
+      );
+    }
+
+    /* ============================================================
+       TRABAJOS — VERTICAL iPHONE MARQUEE (100% SCROLL-INDEPENDENT)
+       ============================================================ */
+    .iphone-row-viewport {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+    .iphone-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      will-change: transform;
+      padding: 0.75rem 0;
+    }
+    @keyframes iphoneLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes iphoneRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .iphone-anim-left {
+      animation: iphoneLeft 44s linear infinite;
+    }
+    .iphone-anim-right {
+      animation: iphoneRight 48s linear infinite;
+    }
+    .iphone-anim-left-slow {
+      animation: iphoneLeft 52s linear infinite;
+    }
+    /* Hovering a row or any iPhone inside it pauses ONLY that row */
+    .iphone-row-viewport:hover .iphone-track {
+      animation-play-state: paused;
+    }
+
+    .iphone-frame {
+      width: 196px;
+      flex-shrink: 0;
+      padding: 8px;
+      border-radius: 36px;
+      background: linear-gradient(155deg, #3a3a42 0%, #17171b 38%, #0a0a0c 100%);
+      border: 1.5px solid #484852;
+      box-shadow:
+        0 20px 44px -10px rgba(0, 0, 0, 0.95),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 0 0 2px #050507;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .iphone-frame {
+        width: 222px;
+        border-radius: 40px;
+        padding: 9px;
+      }
+    }
+    .iphone-frame:hover {
+      border-color: #002BFF;
+      transform: translateY(-6px) scale(1.02);
+    }
+    .iphone-frame::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 96px;
+      width: 2.5px;
+      height: 36px;
+      background: #484852;
+      border-radius: 2px 0 0 2px;
+      box-shadow: 0 46px 0 #484852;
+    }
+    .iphone-frame::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 118px;
+      width: 2.5px;
+      height: 54px;
+      background: #484852;
+      border-radius: 0 2px 2px 0;
+    }
+    .iphone-screen {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #040406;
+      aspect-ratio: 9 / 19.5;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .iphone-screen {
+        border-radius: 31px;
+      }
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 17px;
+      border-radius: 999px;
+      background: #000000;
+      z-index: 25;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+    }
+    .dynamic-island-cam {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #2b3a67, #05050a 75%);
+    }
+    .iphone-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 45%);
+    }
+    .iphone-home-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Music Section Storm Clouds & Dense Purple Lightning */
+    #musica {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
+    @keyframes lightningFlashA {
+      0%, 78%, 100% { opacity: 0; }
+      80% { opacity: 0.95; }
+      82% { opacity: 0.15; }
+      84% { opacity: 1; }
+      88% { opacity: 0; }
+    }
+    @keyframes lightningFlashB {
+      0%, 64%, 100% { opacity: 0; }
+      66% { opacity: 0.9; }
+      68% { opacity: 0.1; }
+      70% { opacity: 0.98; }
+      73% { opacity: 0; }
+    }
+    @keyframes thunderGlow {
+      0%, 70%, 100% { opacity: 0; }
+      72% { opacity: 0.28; }
+      75% { opacity: 0.06; }
+      78% { opacity: 0.36; }
+      82% { opacity: 0; }
+    }
+    .bolt-a { animation: lightningFlashA 3.9s infinite ease-in-out; }
+    .bolt-b { animation: lightningFlashB 5.1s infinite ease-in-out 0.9s; }
+    .bolt-c { animation: lightningFlashA 5.9s infinite ease-in-out 2.1s; }
+    .bolt-d { animation: lightningFlashB 3.6s infinite ease-in-out 0.4s; }
+    .thunder-ambient { animation: thunderGlow 4.4s infinite ease-in-out; }
+
+    /* Cloud-Flight Scene Transitions on Scroll */
+    .cloud-scene {
+      opacity: 0;
+      transform: translate3d(0, 64px, 0) scale(0.92);
+      filter: blur(10px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.85s ease;
+      position: relative;
+    }
+    .cloud-scene.cloud-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+    }
+    .cloud-layer-veil {
+      position: absolute;
+      inset: -40px -24px;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 18% 35%, rgba(120, 120, 134, 0.26), transparent 62%),
+        radial-gradient(ellipse at 82% 65%, rgba(126, 34, 206, 0.28), transparent 60%);
+      filter: blur(18px);
+      transition: transform 0.2s ease-out;
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(-5%) scale(1.06); }
+      50% { transform: translateX(5%) scale(1.14); }
+    }
+    .storm-cloud {
+      animation: cloudDrift 20s ease-in-out infinite;
+    }
+    .music-img-frame {
+      background: rgba(14, 12, 18, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.48);
+      transition: border-color 0.35s ease;
+    }
+    .music-img-frame:hover {
+      border-color: rgba(216, 180, 254, 0.95);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#002BFF] selection:text-white">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Centered Scroll Brand Header (Hidden in Hero, Fades in at Biografía) -->
+  <div id="scrollBrandHeader" class="fixed top-0 left-0 right-0 z-40 flex items-center justify-center py-4 bg-gradient-to-b from-black/95 via-black/70 to-transparent">
+    <a href="#inicio" class="font-marker text-2xl sm:text-3xl tracking-wider text-white">
+      Jeyfero<sup class="font-mono text-[0.42em] font-bold align-super ml-0.5 text-[#002BFF]">TM</sup>
+    </a>
+  </div>
+
+  <!-- Fixed Scroll Progress Widget (Top Left) -->
+  <div class="fixed top-4 left-4 sm:left-6 z-50 flex items-center gap-2 bg-black/90 border border-white/20 px-3 py-1.5 backdrop-blur-md font-mono text-[10px] text-white">
+    <span class="w-2 h-2 rounded-full bg-[#002BFF] animate-pulse"></span>
+    <span class="text-zinc-400" data-i18n="widget.scrollLabel">BAJA</span>
+    <span id="scrollPct" class="text-white font-bold w-8">00%</span>
+  </div>
+
+  <!-- 4-Language Switcher ES | EN | FR | IT (Top Right) -->
+  <div class="fixed top-4 right-4 sm:right-6 z-50 flex items-center gap-0.5 bg-black/90 border border-white/20 p-1 backdrop-blur-md shadow-xl font-mono">
+    <button data-lang="es" class="lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all bg-[#002BFF] text-white">ES</button>
+    <button data-lang="en" class="lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all text-zinc-400 hover:text-white">EN</button>
+    <button data-lang="fr" class="lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all text-zinc-400 hover:text-white">FR</button>
+    <button data-lang="it" class="lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all text-zinc-400 hover:text-white">IT</button>
+  </div>
+
+  <!-- SCROLL-WALKING AVATAR (Walks horizontally across bottom as you scroll) -->
+  <div id="scrollWalker" class="fixed bottom-14 left-4 z-40 pointer-events-none transition-transform duration-150 ease-out">
+    <div class="walker-bob">
+      <div class="widget-3d w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-[0_0_20px_rgba(0,43,255,0.45)]">
+        <img src="media/3d/avatar-walk.png.png" alt="Jeyfero 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Worldwide Availability Widget (Bottom Right) -->
+  <div class="hidden sm:flex fixed bottom-4 right-5 z-40 items-center gap-2 bg-[#002BFF] text-white px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-widest shadow-[4px_4px_0px_#f2f0eb]">
+    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+    <span data-i18n="widget.available">DISPONIBLE · MUNDO</span>
+  </div>
+
+  <!-- =========================
+       1. HERO — MINIMALIST PURE WHITE (#FFFFFF) + FIXED VIDEO BG + FLOATING 3D STICKERS
+       ========================= -->
+  <section id="inicio" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white text-black px-6 py-24">
+    <!-- Fixed Background Video -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <video src="media/hero/fondo-inicio.mp4.MP4" class="w-full h-full object-cover opacity-55" autoplay loop muted playsinline onerror="this.classList.add('hidden');"></video>
+      <div class="hero-bg-fade absolute inset-0"></div>
+    </div>
+
+    <!-- Hero Floating 3D Stickers -->
+    <div class="parallax-obj luxury-float absolute top-20 left-4 sm:left-14 z-20 pointer-events-none" data-speed="-0.22" data-rot="-8">
+      <div class="widget-3d hero-widget w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center">
+        <img src="media/3d/sticker-01-furioso.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="parallax-obj luxury-float absolute top-24 right-4 sm:right-14 z-20 pointer-events-none" data-speed="0.2" data-rot="10">
+      <div class="widget-3d hero-widget w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center">
+        <img src="media/3d/sticker-02-feliz.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="parallax-obj luxury-float hidden md:block absolute bottom-28 left-12 z-20 pointer-events-none" data-speed="0.26" data-rot="-6">
+      <div class="widget-3d hero-widget w-28 h-28 flex items-center justify-center">
+        <img src="media/3d/sticker-03-triste.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="parallax-obj luxury-float hidden sm:block absolute bottom-32 right-12 z-20 pointer-events-none" data-speed="-0.25" data-rot="12">
+      <div class="widget-3d hero-widget w-24 h-24 lg:w-28 lg:h-28 flex items-center justify-center">
+        <img src="media/3d/sticker-04-serio.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <!-- Centered Minimalist Typography -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto">
+      <h1 class="font-sans font-bold text-6xl sm:text-8xl md:text-9xl tracking-tight text-black leading-none ink-drip">
+        Jeyfero<sup class="font-mono text-[0.22em] font-bold align-super ml-1 text-[#002BFF]">TM</sup>
+      </h1>
+      <p class="font-sans font-medium text-lg sm:text-2xl text-zinc-800 mt-7 tracking-wide" data-i18n="hero.tagline">
+        Modelo, actor y productor.
+      </p>
+      <p class="font-mono text-[11px] sm:text-xs text-zinc-600 max-w-xl mx-auto mt-5 leading-relaxed" data-i18n="hero.desc">
+        Creador multidisciplinario radicado en Bogotá, con proyección y disponibilidad internacional para pasarelas, editoriales y producciones audiovisuales.
+      </p>
+      <div class="mt-10 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+        <span class="w-8 h-px bg-black"></span>
+        <span data-i18n="hero.scroll">Desliza para explorar</span>
+        <span class="w-8 h-px bg-black"></span>
+      </div>
+    </div>
+
+    <!-- Smooth White-to-Black Transition Gradient into Biografía -->
+    <div class="absolute bottom-0 left-0 right-0 h-44 sm:h-60 bg-gradient-to-b from-transparent via-black/45 to-black pointer-events-none z-20"></div>
+  </section>
+
+  <!-- =========================
+       2. BIOGRAFÍA — STRICT GATE-LOCKED PYTHON / HACKER TERMINAL
+       ========================= -->
+  <section id="biografia" class="relative bg-black text-white min-h-screen flex flex-col justify-center py-24 px-6 sm:px-12 overflow-hidden">
+    <div class="parallax-obj luxury-float-dark hidden lg:block absolute top-24 right-10 z-20 pointer-events-none" data-speed="-0.15" data-rot="-12">
+      <div class="widget-3d w-24 h-24 flex items-center justify-center">
+        <img src="media/3d/sticker-05-sorpresa.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="parallax-obj luxury-float-dark hidden lg:block absolute bottom-28 left-10 z-20 pointer-events-none" data-speed="0.14" data-rot="8">
+      <div class="widget-3d w-24 h-24 flex items-center justify-center">
+        <img src="media/3d/sticker-06.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto relative z-10">
+      <div class="border border-white/20 bg-[#050508] shadow-[0_0_60px_rgba(0,43,255,0.22)]">
+        <!-- Terminal Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/15 bg-black/85 font-mono text-[11px]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#002BFF]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00FF66]"></span>
+            <span class="ml-2 text-zinc-400">jeyfero_bio.py</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="pyGateStatus" class="text-zinc-400 text-[10px]" data-i18n="bio.locked">BLOQUEADO · PULSA CONTINUAR</span>
+            <span id="pyBlockIndicator" class="text-[#002BFF] font-bold">BLOQUE 01 / 03</span>
+          </div>
+        </div>
+
+        <!-- Terminal Code Body -->
+        <div class="p-6 sm:p-10 min-h-[420px] sm:min-h-[460px] flex flex-col justify-between font-mono">
+          <div>
+            <div class="text-xs sm:text-sm text-[#002BFF] mb-2">
+              <span class="text-zinc-500">&gt;&gt;&gt; </span><span id="pyDefLine">def identidad_y_proposito():</span>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-5" id="pyBlockTitle">
+              // Identidad y Propósito
+            </div>
+            <p class="text-sm sm:text-base md:text-lg text-white leading-relaxed whitespace-pre-wrap">
+              <span class="text-[#002BFF]">print</span>(<span class="text-zinc-400">"""</span><span id="pyTypedText"></span><span class="py-cursor"></span><span class="text-zinc-400">"""</span>)
+            </p>
+          </div>
+
+          <!-- Gate Controls: volver (ORANGE), continuar (GREY -> GREEN), omitir (WHITE) -->
+          <div class="mt-8 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="pyBackBtn" disabled aria-disabled="true" class="px-5 py-2.5 bg-[#FF6B00]/30 text-orange-200/50 border border-[#FF6B00]/40 font-mono text-xs font-bold uppercase tracking-wider cursor-not-allowed transition-all">
+                &lt; <span data-i18n="bio.backBtn">volver</span>
+              </button>
+              <button id="pyContinueBtn" disabled aria-disabled="true" class="px-5 py-2.5 bg-[#6B7280] text-zinc-200 border border-zinc-500 font-mono text-xs font-bold uppercase tracking-wider cursor-not-allowed transition-all">
+                &gt; <span data-i18n="bio.continueBtn">continuar</span>
+              </button>
+              <button id="pySkipBtn" class="px-5 py-2.5 bg-white text-black border border-white hover:bg-[#002BFF] hover:text-white hover:border-[#002BFF] font-mono text-xs font-bold uppercase tracking-wider transition-all">
+                <span data-i18n="bio.skipBtn">omitir</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="pyBlockDots" class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#002BFF]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              </span>
+              <span id="pyProgressBar" class="text-[#002BFF] font-bold text-xs">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       3. POLAROIDS — CASTING BOARD WITH ELECTRIC BLUE SVG INTERVENTIONS
+       ========================= -->
+  <section id="polaroids" class="relative py-28 sm:py-36 px-6 overflow-hidden border-t border-white/10 bg-black">
+    <div class="parallax-obj luxury-float-dark hidden md:block top-12 right-8 absolute z-20 pointer-events-none" data-speed="-0.14" data-rot="6">
+      <div class="widget-3d w-20 h-20 flex items-center justify-center">
+        <img src="media/3d/sticker-02-feliz.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto casting-board border-2 border-white/20 p-6 sm:p-12 shadow-[12px_12px_0px_#002BFF] relative reveal">
+      <div class="tape -top-3 left-10 -rotate-3 !bg-[#002BFF]/90"></div>
+      <div class="tape -top-3 right-10 rotate-2"></div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-white/15 pb-8 mb-10">
+        <div>
+          <span class="font-tag text-[#002BFF] text-xs sm:text-sm block mb-2" data-i18n="pol.board">CASTING ABIERTO // BACKSTAGE</span>
+          <h2 class="font-spray text-5xl sm:text-7xl uppercase text-[#f2f0eb] ink-drip" data-i18n="pol.title">Polaroids</h2>
+        </div>
+        <div class="font-mono text-[11px] uppercase tracking-widest bg-[#f2f0eb] text-black px-4 py-2 font-bold self-start md:self-auto">
+          BOG // INTL · #JF-01
+        </div>
+      </div>
+
+      <!-- Exact Physical Stats (NO AGE) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-14 font-mono">
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.height">Altura</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">1.78 m</span>
+          <span class="text-[9px] text-[#002BFF]">178 cm</span>
+        </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.weight">Peso</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">55 kg</span>
+        </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.top">Camisa</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">S</span>
+        </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.pants">Pantalón</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">28</span>
+        </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.shoes">Calzado</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1">37</span>
+        </div>
+        <div class="bg-black border border-white/15 p-3.5 text-center hover:border-[#002BFF] transition-colors">
+          <span class="block text-[9px] text-zinc-400 uppercase tracking-widest" data-i18n="stat.skin">Tez</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.skinVal">Blanca</span>
+        </div>
+        <div class="bg-[#002BFF] border border-[#002BFF] p-3.5 text-center col-span-2 sm:col-span-1">
+          <span class="block text-[9px] text-white/80 uppercase tracking-widest" data-i18n="stat.profile">Perfil</span>
+          <span class="text-sm sm:text-base font-bold text-white block mt-1" data-i18n="stat.profileVal">Joven</span>
+        </div>
+      </div>
+
+      <div id="polaroidsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-center justify-items-center py-4"></div>
+
+      <div class="mt-12 text-center">
+        <p class="inline-block border-2 border-[#002BFF] bg-[#002BFF]/15 px-6 py-3 font-mono text-xs sm:text-sm text-zinc-100" data-i18n="pol.note">
+          Si deseas conocer mi registro más natural, escríbeme y te envío polaroids cotidianas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       4. TRABAJOS — 3 VERTICAL iPHONE MARQUEE ROWS (SCROLL-INDEPENDENT)
+       ========================= -->
+  <section id="works" class="relative py-28 sm:py-36 overflow-hidden border-t border-white/10 bg-black">
+    <div class="parallax-obj luxury-float-dark hidden md:block top-10 right-10 absolute z-20 pointer-events-none" data-speed="-0.12" data-rot="-8">
+      <div class="widget-3d w-20 h-20 flex items-center justify-center">
+        <img src="media/3d/sticker-01-furioso.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-12 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div>
+        <span class="font-tag text-[#002BFF] text-xs sm:text-sm block mb-2" data-i18n="works.kicker">03 // archivo vertical</span>
+        <h2 class="font-marker text-5xl sm:text-7xl uppercase text-[#f2f0eb] ink-drip" data-i18n="works.title">Trabajos</h2>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2">
+        <span class="font-mono text-[10px] uppercase tracking-widest bg-[#002BFF] text-white px-3 py-1 font-bold" data-i18n="works.liveBadge">
+          ● EN VIVO · FOTO Y VIDEO
+        </span>
+        <p class="font-mono text-xs text-zinc-400 max-w-md sm:text-right" data-i18n="works.subtitle">
+          3 filas de celulares verticales con movimiento continuo independiente del scroll. Pasa el cursor sobre una fila para pausarla.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Independent Horizontal Marquee Rows of Vertical iPhones -->
+    <div class="space-y-10">
+      <div class="iphone-row-viewport"><div id="iphoneRow1" class="iphone-track iphone-anim-left"></div></div>
+      <div class="iphone-row-viewport"><div id="iphoneRow2" class="iphone-track iphone-anim-right"></div></div>
+      <div class="iphone-row-viewport"><div id="iphoneRow3" class="iphone-track iphone-anim-left-slow"></div></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-12 mt-14 reveal">
+      <div class="border border-white/15 bg-[#07070b] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+          <span data-i18n="works.channelsLabel">ARCHIVOS // 08 PROYECTOS</span>
+          <span data-i18n="works.hint">Clic en un archivo para ver ficha técnica</span>
+        </div>
+        <div id="worksChannelStrip" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       5. MÚSICA — PURE BLACK + TIMES NEW ROMAN + CLOUD-FLIGHT SCROLL + PURPLE LIGHTNING
+       ========================= -->
+  <section id="musica" class="relative py-32 sm:py-44 px-6 sm:px-12 overflow-hidden bg-black text-white">
+    <!-- Storm Clouds & Dense Purple Lightning Layers -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="thunder-ambient absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(168,85,247,0.48),transparent_70%)]"></div>
+      <div class="storm-cloud absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(115,115,125,0.34),transparent_58%)]"></div>
+      <div class="storm-cloud absolute inset-0 bg-[radial-gradient(ellipse_at_80%_75%,rgba(126,34,206,0.4),transparent_62%)]" style="animation-delay: -7s;"></div>
+
+      <svg class="bolt-a absolute top-0 left-[10%] w-72 h-[540px] opacity-0" viewBox="0 0 300 420" fill="none">
+        <path d="M165 0 L120 145 L178 160 L102 340 L152 195 L98 175 Z" fill="url(#pBolt1)" />
+        <defs><linearGradient id="pBolt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="45%" stop-color="#a855f7" stop-opacity="0.95"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0"/></linearGradient></defs>
+      </svg>
+      <svg class="bolt-b absolute top-14 right-[14%] w-80 h-[500px] opacity-0" viewBox="0 0 300 420" fill="none">
+        <path d="M135 0 L185 130 L132 150 L198 320 L145 180 L192 162 Z" fill="url(#pBolt2)" />
+        <defs><linearGradient id="pBolt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.95"/><stop offset="50%" stop-color="#a855f7" stop-opacity="0.9"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient></defs>
+      </svg>
+      <svg class="bolt-c absolute top-[35%] left-[44%] w-64 h-[460px] opacity-0" viewBox="0 0 300 420" fill="none">
+        <path d="M150 0 L110 120 L168 145 L95 360 L142 185 L88 160 Z" fill="#d8b4fe" />
+      </svg>
+      <svg class="bolt-d absolute bottom-20 left-[22%] w-72 h-[440px] opacity-0" viewBox="0 0 300 420" fill="none">
+        <path d="M140 0 L190 140 L126 165 L205 340 L140 205 L182 185 Z" fill="#a855f7" />
+      </svg>
+      <svg class="bolt-a absolute bottom-10 right-[26%] w-60 h-[420px] opacity-0" style="animation-delay: 1.6s;" viewBox="0 0 300 420" fill="none">
+        <path d="M170 0 L115 135 L165 155 L110 350 L148 190 L102 168 Z" fill="#c084fc" />
+      </svg>
+      <svg class="bolt-b absolute top-[58%] left-[8%] w-64 h-[420px] opacity-0" style="animation-delay: 2.3s;" viewBox="0 0 300 420" fill="none">
+        <path d="M145 0 L185 125 L125 155 L195 330 L138 195 L176 172 Z" fill="#e9d5ff" />
+      </svg>
+    </div>
+
+    <!-- Floating 3D Stickers inside Music -->
+    <div class="parallax-obj luxury-float-dark hidden md:block absolute top-28 right-8 z-20 pointer-events-none" data-speed="-0.18" data-rot="8">
+      <div class="widget-3d w-24 h-24 flex items-center justify-center !border-[#a855f7]/60">
+        <img src="media/3d/sticker-03-triste.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="parallax-obj luxury-float-dark hidden md:block bottom-28 left-8 z-20 pointer-events-none" data-speed="0.16" data-rot="-10">
+      <div class="widget-3d w-24 h-24 flex items-center justify-center !border-[#a855f7]/60">
+        <img src="media/3d/sticker-05-sorpresa.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto font-editorial">
+      <!-- Title: Universo Sonoro + small Jeyfero™ -->
+      <div class="text-center max-w-4xl mx-auto mb-28 cloud-scene">
+        <h2 class="text-4xl sm:text-6xl md:text-7xl font-normal tracking-wide text-white leading-tight" data-i18n="music.kicker">
+          Universo Sonoro
+        </h2>
+        <p class="text-sm sm:text-base tracking-[0.28em] text-zinc-300 mt-4">
+          Jeyfero<sup class="text-[0.65em] ml-0.5">TM</sup>
+        </p>
+        <div class="w-24 h-px bg-[#a855f7] mx-auto mt-8"></div>
+      </div>
+
+      <!-- Cloud-Flight Scroll Scenes -->
+      <div class="space-y-32">
+        <!-- 1. Sobre el proyecto -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center cloud-scene">
+          <div class="cloud-layer-veil parallax-obj" data-speed="0.14" data-rot="0"></div>
+          <div class="md:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-zinc-200">
+            <h3 class="text-2xl sm:text-3xl text-white border-b border-white/20 pb-3" data-i18n="music.s1.title">Sobre el proyecto</h3>
+            <p data-i18n="music.s1.p1">Este es un proyecto musical personal. No está limitado a un único género, estilo o formato.</p>
+            <p data-i18n="music.s1.p2">El enfoque está puesto en la narrativa, la emoción y el concepto, más que en el volumen de lanzamientos o la inmediatez. Cada lanzamiento se aborda como una obra completa, construida para comunicar algo específico, en lugar de seguir tendencias o algoritmos.</p>
+            <p data-i18n="music.s1.p3">La producción cuenta con el apoyo de la tecnología, la colaboración y la inteligencia artificial cuando resulta necesario. El objetivo no es la ejecución en sí misma, sino el resultado.</p>
+            <p data-i18n="music.s1.p4">Los lanzamientos son intencionales y se distribuyen a lo largo del tiempo. Su serie musical principal es Postales del Alma, concebida en múltiples volúmenes.</p>
+          </div>
+          <div class="md:col-span-5">
+            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
+              <video src="media/musica/sobre-proyecto.mp4.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline onerror="this.classList.add('hidden');"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Widescreen Banner (Between "Sobre el proyecto" & "Fragmentos de emoción") -->
+        <div class="relative -mx-6 sm:-mx-12 py-24 sm:py-32 bg-black overflow-hidden cloud-scene">
+          <div class="pointer-events-none absolute top-0 left-0 right-0 h-28 sm:h-36 z-20" style="background: linear-gradient(180deg, rgba(128, 0, 255, 0.25) 0%, #2d0b4e 22%, #1f1f24 58%, #000000 100%);"></div>
+
+          <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-12">
+            <div class="relative w-full aspect-video bg-black border border-purple-500/35 overflow-hidden flex items-center justify-center">
+              <img src="media/musica/universo-banner.png.webp" alt="Universo Sonoro Banner" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            </div>
+          </div>
+
+          <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-28 sm:h-36 z-20" style="background: linear-gradient(0deg, rgba(128, 0, 255, 0.25) 0%, #2d0b4e 22%, #2a2a32 58%, #000000 100%);"></div>
+        </div>
+
+        <!-- 2. Fragmentos de emoción -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center cloud-scene">
+          <div class="cloud-layer-veil parallax-obj" data-speed="-0.16" data-rot="0"></div>
+          <div class="md:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-zinc-200">
+            <h3 class="text-2xl sm:text-3xl text-white border-b border-white/20 pb-3" data-i18n="music.s2.title">Fragmentos de emoción</h3>
+            <p data-i18n="music.s2.p1">Postales del Alma es un proyecto narrativo que aborda la música como una forma de traducir las experiencias vividas en expresiones artísticas, no como una confesión personal, sino como un lenguaje compartido.</p>
+            <p data-i18n="music.s2.p2">La intención no es contar una única historia, sino reflejar fragmentos de muchas: momentos, decisiones, transiciones y estados internos que rara vez son simples o inmediatos.</p>
+            <p data-i18n="music.s2.p3">Cada pieza funciona como una «postal»: una instantánea de un momento que contiene peso, memoria y significado.</p>
+          </div>
+          <div class="md:col-span-5">
+            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
+              <img src="media/musica/fragmento-emocion.png.webp" alt="Fragmentos de emoción" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Identidad sonora -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center cloud-scene">
+          <div class="cloud-layer-veil parallax-obj" data-speed="0.18" data-rot="0"></div>
+          <div class="md:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-zinc-200">
+            <h3 class="text-2xl sm:text-3xl text-white border-b border-white/20 pb-3" data-i18n="music.s3.title">Identidad sonora</h3>
+            <p data-i18n="music.s3.p1">El sonido es intencionalmente híbrido. Se nutre de estructuras urbanas —incluido el trap y los marcos rítmicos contemporáneos—, pero mantiene una naturaleza flexible y sin restricciones preestablecidas.</p>
+            <p data-i18n="music.s3.p2">Ningún género define por sí solo el proyecto. Las decisiones de producción priorizan la atmósfera, las texturas y el ritmo de desarrollo por encima de las fórmulas establecidas.</p>
+          </div>
+          <div class="md:col-span-5">
+            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
+              <img src="media/musica/identidad-sonora.png.webp" alt="Identidad sonora" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Una narrativa en evolución -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center cloud-scene">
+          <div class="cloud-layer-veil parallax-obj" data-speed="-0.14" data-rot="0"></div>
+          <div class="md:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-zinc-200">
+            <h3 class="text-2xl sm:text-3xl text-white border-b border-white/20 pb-3" data-i18n="music.s4.title">Una narrativa en evolución</h3>
+            <p data-i18n="music.s4.p1">El proyecto está concebido como una serie a largo plazo y no como un lanzamiento aislado. Cada volumen funciona como un capítulo dentro de una estructura más amplia.</p>
+            <p data-i18n="music.s4.p2">El proceso creativo cuenta con el apoyo de la colaboración, la tecnología y la inteligencia artificial como extensiones del sistema creativo.</p>
+          </div>
+          <div class="md:col-span-5">
+            <div class="music-img-frame aspect-[4/5] w-full flex items-center justify-center relative overflow-hidden">
+              <img src="media/musica/narrativa-evolucion.png.webp" alt="Una narrativa en evolución" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL TWO SUBSECTIONS: STRICTLY MINIMALIST, STATIC -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-24 pt-16 border-t border-white/20">
+        <div class="space-y-4 text-base text-zinc-200 leading-relaxed">
+          <h3 class="text-2xl text-white" data-i18n="music.status.title">Estado del proyecto y distribución</h3>
+          <p data-i18n="music.status.p1">Postales del Alma, Vol. I se encuentra actualmente en desarrollo.</p>
+          <p data-i18n="music.status.p2">Distribución oficial en: Apple Music, Spotify, YouTube Music, Amazon Music, Deezer, Tidal, Pandora y SoundCloud.</p>
+          <p data-i18n="music.status.p3">YouTube funcionará como la principal plataforma audiovisual, albergando el archivo visual y musical completo del proyecto.</p>
+        </div>
+
+        <div class="space-y-4 text-base text-zinc-200 leading-relaxed">
+          <h3 class="text-2xl text-white" data-i18n="music.trans.title">Transparencia creativa</h3>
+          <p data-i18n="music.trans.p1">Este proyecto se desarrolla mediante un proceso creativo colaborativo y asistido por tecnología.</p>
+          <p data-i18n="music.trans.p2">La composición, la producción, el diseño sonoro y los elementos vocales pueden involucrar procesamiento digital avanzado, herramientas de inteligencia artificial y contribuciones de colaboradores externos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       6. CONTACTO (GRAFFITI / 3D AESTHETIC + COPYRIGHT 2027)
+       ========================= -->
+  <section id="contacto" class="relative py-28 sm:py-36 px-6 sm:px-12 bg-black border-t border-white/10 overflow-hidden">
+    <div class="parallax-obj luxury-float-dark hidden md:block top-16 left-10 absolute z-20 pointer-events-none" data-speed="-0.14" data-rot="12">
+      <div class="widget-3d w-24 h-24 flex items-center justify-center">
+        <img src="media/3d/sticker-06.png.png" alt="Sticker 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+      </div>
+    </div>
+
+    <svg class="parallax-obj absolute bottom-0 right-0 w-96 h-48 opacity-80 pointer-events-none" data-speed="0.14" viewBox="0 0 400 180" fill="none">
+      <path d="M10 150 Q 120 20, 240 120 T 390 40" stroke="#002BFF" stroke-width="10" stroke-linecap="round"/>
+      <path d="M240 120 L240 155" stroke="#002BFF" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center reveal">
+      <span class="font-tag text-[#002BFF] text-xs sm:text-sm block mb-4" data-i18n="contact.kicker">consultas exclusivamente profesionales</span>
+      <h2 class="font-spray text-6xl sm:text-8xl md:text-9xl uppercase text-[#f2f0eb] tracking-tight mb-8 ink-drip" data-i18n="contact.title">Contacto</h2>
+      <p class="font-mono text-xs sm:text-base text-zinc-300 max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="contact.availability">
+        Disponibilidad para pasarelas internacionales, editoriales y producciones audiovisuales.
+      </p>
+
+      <div class="inline-flex items-center gap-2.5 bg-white/5 border border-[#002BFF]/60 px-5 py-2.5 mb-12 font-mono text-xs text-zinc-200">
+        <span class="w-2 h-2 rounded-full bg-[#002BFF] animate-pulse"></span>
+        <span>Bogotá, Colombia</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 font-mono">
+        <button id="copyEmailBtn" class="w-full sm:w-auto px-8 py-4 bg-[#f2f0eb] text-black font-bold text-xs sm:text-sm tracking-wide hover:bg-[#002BFF] hover:text-white transition-all flex items-center justify-center gap-2 shadow-[6px_6px_0px_#002BFF]">
+          <span id="emailText">jeyfer.studio@gmail.com</span>
+          <span class="text-[10px] opacity-75" data-i18n="contact.copy">[Copiar]</span>
+        </button>
+
+        <a href="https://instagram.com/Jeyfero" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 border-2 border-white/30 text-white font-bold text-xs sm:text-sm tracking-wide hover:border-[#002BFF] hover:bg-[#002BFF]/15 transition-all">
+          Instagram · @Jeyfero
+        </a>
+      </div>
+
+      <div class="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+        <span>™ 2027 Jeyfero<sup class="text-[0.65em] ml-0.5">TM</sup></span>
+        <span class="font-tag text-zinc-400 text-[10px]" data-i18n="footer.loc">Bogotá, CO · Internacional</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-[#002BFF] text-white font-mono text-xs font-bold shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    Listo
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-xl">
+    <button id="closeLightbox" class="absolute top-5 right-5 sm:top-8 sm:right-8 w-11 h-11 border border-white/30 text-white hover:bg-[#002BFF] hover:border-[#002BFF] transition-colors flex items-center justify-center text-2xl">
+      &times;
+    </button>
+    <div class="max-w-5xl w-full bg-[#09090d] border-2 border-white/20 overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl">
+      <div class="md:col-span-7 bg-black flex items-center justify-center max-h-[60vh] md:max-h-[82vh] overflow-hidden p-4">
+        <img id="lbImg" src="" alt="" class="hidden max-w-full max-h-full object-contain" />
+        <video id="lbVid" src="" class="hidden max-w-full max-h-full object-contain" autoplay loop muted playsinline controls></video>
+        <div id="lbEmpty" class="hidden font-mono text-xs text-zinc-400 text-center py-20 px-6">
+          Archivo no disponible.
+        </div>
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-5 border-t md:border-t-0 md:border-l border-white/10">
+        <div>
+          <span id="lbKicker" class="font-marker text-[#002BFF] text-base block mb-1">PROYECTO</span>
+          <h3 id="lbTitle" class="font-brutal text-3xl uppercase tracking-wide text-white">Título</h3>
+        </div>
+        <div id="lbSpecs" class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 font-mono text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Full 4-Language Dictionary
+    const I18N = {
+      es: {
+        'widget.scrollLabel': 'BAJA',
+        'widget.available': 'DISPONIBLE · MUNDO',
+        'hero.tagline': 'Modelo, actor y productor.',
+        'hero.desc': 'Creador multidisciplinario radicado en Bogotá, con proyección y disponibilidad internacional para pasarelas, editoriales y producciones audiovisuales.',
+        'hero.scroll': 'Desliza para explorar',
+        'bio.locked': 'BLOQUEADO · PULSA CONTINUAR',
+        'bio.unlocked': 'LISTO · PULSA CONTINUAR',
+        'bio.backBtn': 'volver',
+        'bio.continueBtn': 'continuar',
+        'bio.skipBtn': 'omitir',
+        'bio.blocks': [
+          {
+            def: 'def identidad_y_proposito():',
+            title: '// Identidad y Propósito',
+            text: 'Jeyfero es modelo de pasarela, actor y creador multidisciplinario radicado en Bogotá, con proyección y disponibilidad internacional. Su propuesta trasciende la estética convencional y la fotogenia superficial: su verdadero oficio radica en traducir lo intangible. Con dominio absoluto del backstage, la cadencia del runway y la tensión frente al lente, actúa como el canal directo entre la visión del diseñador, la casa de moda o el director y la psique del espectador. No porta una silueta; encarna el pulso emocional, el subtexto y el discurso detrás de cada colección.'
+          },
+          {
+            def: 'def trayectoria_y_experiencia():',
+            title: '// Trayectoria y Experiencia',
+            text: 'Con más de un año de trayectoria profesional, ha consolidado una curva de proyección excepcional que articula el rigor de la pasarela, la dirección comercial y la interpretación en pantalla. Ha desfilado en el marco del Bogotá Fashion Week y en pasarelas editoriales de alto impacto cultural en la sabana de Bogotá (Cota), donde elevó piezas de autor concebidas por colectivas de mujeres cabezas de hogar, integrando narrativa social con porte de haute couture. Es la imagen oficial y brand face de TETSU, firma deportiva de alto rendimiento, liderando su identidad visual y campañas. En el ámbito audiovisual, suma créditos en rodaje para producciones de primer nivel en streaming y televisión abierta: una serie original de Netflix (estreno proyectado a finales de 2027) y una producción dramática de RCN (estreno proyectado a inicios de 2028).'
+          },
+          {
+            def: 'def universo_creativo_y_sonoro():',
+            title: '// Universo Creativo y Sonoro',
+            text: 'Atleta por disciplina y creador por naturaleza, expande su registro performativo hacia el diseño sonoro y la conceptualización narrativa. Actualmente lidera Postales del alma, un proyecto musical multivolumen de arquitectura transmedia donde convergen múltiples géneros y texturas acústicas entrelazadas bajo un mismo hilo conductor dramático. Cada pieza funciona como una atmósfera independiente dentro de la evolución del protagonista, consolidando una faceta de productor creativo que enriquece y diferencia su perfil frente a cualquier escenario, campaña o producción internacional.'
+          }
+        ],
+        'pol.board': 'CASTING ABIERTO // BACKSTAGE',
+        'pol.title': 'Polaroids',
+        'pol.note': 'Si deseas conocer mi registro más natural, escríbeme y te envío polaroids cotidianas.',
+        'stat.height': 'Altura',
+        'stat.weight': 'Peso',
+        'stat.top': 'Camisa',
+        'stat.pants': 'Pantalón',
+        'stat.shoes': 'Calzado',
+        'stat.skin': 'Tez',
+        'stat.skinVal': 'Blanca',
+        'stat.profile': 'Perfil',
+        'stat.profileVal': 'Joven',
+        'works.kicker': '03 // archivo vertical',
+        'works.title': 'Trabajos',
+        'works.liveBadge': '● EN VIVO · FOTO Y VIDEO',
+        'works.channelsLabel': 'ARCHIVOS // 08 PROYECTOS',
+        'works.subtitle': '3 filas de celulares verticales con movimiento continuo independiente del scroll. Pasa el cursor sobre una fila para pausarla.',
+        'works.hint': 'Clic en un archivo para ver ficha técnica',
+        'music.kicker': 'Universo Sonoro',
+        'music.s1.title': 'Sobre el proyecto',
+        'music.s1.p1': 'Este es un proyecto musical personal. No está limitado a un único género, estilo o formato.',
+        'music.s1.p2': 'El enfoque está puesto en la narrativa, la emoción y el concepto, más que en el volumen de lanzamientos o la inmediatez. Cada lanzamiento se aborda como una obra completa, construida para comunicar algo específico, en lugar de seguir tendencias o algoritmos.',
+        'music.s1.p3': 'La producción cuenta con el apoyo de la tecnología, la colaboración y la inteligencia artificial cuando resulta necesario. El objetivo no es la ejecución en sí misma, sino el resultado.',
+        'music.s1.p4': 'Los lanzamientos son intencionales y se distribuyen a lo largo del tiempo. Su serie musical principal es Postales del Alma, concebida en múltiples volúmenes.',
+        'music.s2.title': 'Fragmentos de emoción',
+        'music.s2.p1': 'Postales del Alma es un proyecto narrativo que aborda la música como una forma de traducir las experiencias vividas en expresiones artísticas, no como una confesión personal, sino como un lenguaje compartido.',
+        'music.s2.p2': 'La intención no es contar una única historia, sino reflejar fragmentos de muchas: momentos, decisiones, transiciones y estados internos que rara vez son simples o inmediatos.',
+        'music.s2.p3': 'Cada pieza funciona como una «postal»: una instantánea de un momento que contiene peso, memoria y significado.',
+        'music.s3.title': 'Identidad sonora',
+        'music.s3.p1': 'El sonido es intencionalmente híbrido. Se nutre de estructuras urbanas —incluido el trap y los marcos rítmicos contemporáneos—, pero mantiene una naturaleza flexible y sin restricciones preestablecidas.',
+        'music.s3.p2': 'Ningún género define por sí solo el proyecto. Las decisiones de producción priorizan la atmósfera, las texturas y el ritmo de desarrollo por encima de las fórmulas establecidas.',
+        'music.s4.title': 'Una narrativa en evolución',
+        'music.s4.p1': 'El proyecto está concebido como una serie a largo plazo y no como un lanzamiento aislado. Cada volumen funciona como un capítulo dentro de una estructura más amplia.',
+        'music.s4.p2': 'El proceso creativo cuenta con el apoyo de la colaboración, la tecnología y la inteligencia artificial como extensiones del sistema creativo.',
+        'music.status.title': 'Estado del proyecto y distribución',
+        'music.status.p1': 'Postales del Alma, Vol. I se encuentra actualmente en desarrollo.',
+        'music.status.p2': 'Distribución oficial en: Apple Music, Spotify, YouTube Music, Amazon Music, Deezer, Tidal, Pandora y SoundCloud.',
+        'music.status.p3': 'YouTube funcionará como la principal plataforma audiovisual, albergando el archivo visual y musical completo del proyecto.',
+        'music.trans.title': 'Transparencia creativa',
+        'music.trans.p1': 'Este proyecto se desarrolla mediante un proceso creativo colaborativo y asistido por tecnología.',
+        'music.trans.p2': 'La composición, la producción, el diseño sonoro y los elementos vocales pueden involucrar procesamiento digital avanzado, herramientas de inteligencia artificial y contribuciones de colaboradores externos.',
+        'contact.kicker': 'consultas exclusivamente profesionales',
+        'contact.title': 'Contacto',
+        'contact.availability': 'Disponibilidad para pasarelas internacionales, editoriales y producciones audiovisuales.',
+        'contact.copy': '[Copiar]',
+        'footer.loc': 'Bogotá, CO · Internacional',
+      },
+      en: {
+        'widget.scrollLabel': 'SCR',
+        'widget.available': 'AVAILABLE · WORLDWIDE',
+        'hero.tagline': 'Model, actor and producer.',
+        'hero.desc': 'Multidisciplinary creator based in Bogotá, available internationally for runways, editorials, and audiovisual productions.',
+        'hero.scroll': 'Scroll to explore',
+        'bio.locked': 'LOCKED · PRESS CONTINUE',
+        'bio.unlocked': 'READY · PRESS CONTINUE',
+        'bio.backBtn': 'back',
+        'bio.continueBtn': 'continue',
+        'bio.skipBtn': 'skip',
+        'bio.blocks': [
+          {
+            def: 'def identity_and_purpose():',
+            title: '// Identity & Purpose',
+            text: 'Jeyfero is a runway model, actor, and multidisciplinary creator based in Bogotá, with international projection and availability. His proposal transcends conventional aesthetics and superficial photogenics: his true craft lies in translating the intangible. With absolute command of backstage, runway cadence, and tension before the lens, he acts as the direct channel between the vision of the designer, fashion house, or director and the viewer’s psyche. He does not wear a silhouette; he embodies the emotional pulse, subtext, and discourse behind every collection.'
+          },
+          {
+            def: 'def trajectory_and_experience():',
+            title: '// Trajectory & Experience',
+            text: 'With over a year of professional career, he has consolidated an exceptional trajectory linking runway rigor, commercial direction, and screen performance. He has walked at Bogotá Fashion Week and high-impact editorial runways in the Bogotá savannah (Cota), elevating author pieces crafted by collectives of women heads of household, blending social narrative with haute couture poise. He is the official brand face of TETSU, a high-performance sportswear label, leading its visual identity and campaigns. In audiovisuals, he holds filming credits in top-tier streaming and broadcast productions: an original Netflix series (projected late 2027) and an RCN drama (projected early 2028).'
+          },
+          {
+            def: 'def creative_and_sonic_universe():',
+            title: '// Creative & Sonic Universe',
+            text: 'An athlete by discipline and creator by nature, he expands his performative register into sound design and narrative conceptualization. He currently leads Postales del alma, a multi-volume transmedia musical project where multiple genres and acoustic textures converge under one dramatic thread. Each piece works as an independent atmosphere within the protagonist’s evolution, consolidating a creative producer facet that enriches and differentiates his profile across any international stage, campaign, or production.'
+          }
+        ],
+        'pol.board': 'OPEN CASTING // BACKSTAGE',
+        'pol.title': 'Polaroids',
+        'pol.note': 'If you would like to see my more natural profile, reach out and I will send everyday polaroids.',
+        'stat.height': 'Height',
+        'stat.weight': 'Weight',
+        'stat.top': 'Top',
+        'stat.pants': 'Pants',
+        'stat.shoes': 'Shoes',
+        'stat.skin': 'Skin',
+        'stat.skinVal': 'Fair',
+        'stat.profile': 'Profile',
+        'stat.profileVal': 'Young',
+        'works.kicker': '03 // vertical archive',
+        'works.title': 'Works',
+        'works.liveBadge': '● LIVE · PHOTO & VIDEO',
+        'works.channelsLabel': 'FILES // 08 PROJECTS',
+        'works.subtitle': '3 rows of vertical phones moving continuously independent of scroll. Hover a row to pause it.',
+        'works.hint': 'Click a file to view specs',
+        'music.kicker': 'Sonic Universe',
+        'music.s1.title': 'About the project',
+        'music.s1.p1': 'This is a personal music project. It is not limited to a single genre, style, or format.',
+        'music.s1.p2': 'The focus is placed on narrative, emotion, and concept, rather than release volume or immediacy. Each release is approached as a complete work built to communicate something specific, rather than following trends or algorithms.',
+        'music.s1.p3': 'Production is supported by technology, collaboration, and artificial intelligence when necessary. The goal is not execution for its own sake, but the result.',
+        'music.s1.p4': 'Releases are intentional and spaced over time. Its main musical series is Postales del Alma, conceived across multiple volumes.',
+        'music.s2.title': 'Fragments of emotion',
+        'music.s2.p1': 'Postales del Alma is a narrative project that approaches music as a way of translating lived experiences into artistic expression—not as a personal confession, but as a shared language.',
+        'music.s2.p2': 'The intention is not to tell a single story, but to reflect fragments of many: moments, decisions, transitions, and internal states that are rarely simple or immediate.',
+        'music.s2.p3': 'Each piece works as a "postcard": a snapshot of a moment holding weight, memory, and meaning.',
+        'music.s3.title': 'Sonic identity',
+        'music.s3.p1': 'The sound is intentionally hybrid. It draws from urban structures—including trap and contemporary rhythmic frameworks—while keeping a flexible nature without preset restrictions.',
+        'music.s3.p2': 'No single genre defines the project. Production decisions prioritize atmosphere, textures, and pacing over established formulas.',
+        'music.s4.title': 'An evolving narrative',
+        'music.s4.p1': 'The project is conceived as a long-term series rather than an isolated release. Each volume acts as a chapter within a broader structure.',
+        'music.s4.p2': 'The creative process is supported by collaboration, technology, and artificial intelligence as extensions of the creative system.',
+        'music.status.title': 'Project status & distribution',
+        'music.status.p1': 'Postales del Alma, Vol. I is currently in development.',
+        'music.status.p2': 'Official distribution on: Apple Music, Spotify, YouTube Music, Amazon Music, Deezer, Tidal, Pandora, and SoundCloud.',
+        'music.status.p3': 'YouTube will serve as the primary audiovisual platform, housing the complete visual and musical archive.',
+        'music.trans.title': 'Creative transparency',
+        'music.trans.p1': 'This project is developed through a collaborative, technology-assisted creative process.',
+        'music.trans.p2': 'Composition, production, sound design, and vocal elements may involve advanced digital processing, AI tools, and contributions from external collaborators.',
+        'contact.kicker': 'professional inquiries only',
+        'contact.title': 'Contact',
+        'contact.availability': 'Available for international runways, editorials, and audiovisual productions.',
+        'contact.copy': '[Copy]',
+        'footer.loc': 'Bogotá, CO · Worldwide',
+      },
+      fr: {
+        'widget.scrollLabel': 'DÉF',
+        'widget.available': 'DISPONIBLE · MONDE',
+        'hero.tagline': 'Mannequin, acteur et producteur.',
+        'hero.desc': 'Créateur multidisciplinaire basé à Bogotá, disponible à l’international pour les défilés, éditoriaux et productions audiovisuelles.',
+        'hero.scroll': 'Défiler pour explorer',
+        'bio.locked': 'VERROUILLÉ · APPUYEZ SUR CONTINUER',
+        'bio.unlocked': 'PRÊT · APPUYEZ SUR CONTINUER',
+        'bio.backBtn': 'retour',
+        'bio.continueBtn': 'continuer',
+        'bio.skipBtn': 'passer',
+        'bio.blocks': [
+          {
+            def: 'def identite_et_intention():',
+            title: '// Identité et Intention',
+            text: 'Jeyfero est mannequin de défilé, acteur et créateur multidisciplinaire basé à Bogotá, avec une projection et disponibilité internationale. Sa proposition dépasse l’esthétique conventionnelle : son véritable métier consiste à traduire l’intangible. Avec une maîtrise absolue du backstage, de la cadence du défilé et de la tension face à l’objectif, il agit comme le canal direct entre la vision du créateur et la psyché du spectateur. Il ne porte pas une silhouette ; il incarne le pouls émotionnel derrière chaque collection.'
+          },
+          {
+            def: 'def parcours_et_experience():',
+            title: '// Parcours et Expérience',
+            text: 'Avec plus d’un an de carrière professionnelle, il a consolidé un parcours exceptionnel alliant la rigueur du défilé, la direction commerciale et le jeu à l’écran. Il a défilé à la Bogotá Fashion Week et lors d’événements éditoriaux à Cota, mettant en valeur des pièces conçues par des collectifs de femmes cheffes de famille. Il est le visage officiel de TETSU, marque sportive de haute performance. En audiovisuel, il participe à une série originale Netflix (fin 2027) et un drame RCN (début 2028).'
+          },
+          {
+            def: 'def univers_creatif_et_sonore():',
+            title: '// Univers Créatif et Sonore',
+            text: 'Athlète par discipline et créateur par nature, il élargit son registre vers le design sonore et la narration. Il dirige actuellement Postales del alma, un projet musical transmédia multi-volumes où convergent plusieurs genres et textures acoustiques sous un même fil dramatique.'
+          }
+        ],
+        'pol.board': 'CASTING OUVERT // BACKSTAGE',
+        'pol.title': 'Polaroids',
+        'pol.note': 'Pour découvrir un profil plus naturel, écrivez-moi et je vous enverrai des polaroids du quotidien.',
+        'stat.height': 'Taille',
+        'stat.weight': 'Poids',
+        'stat.top': 'Haut',
+        'stat.pants': 'Pantalon',
+        'stat.shoes': 'Pointure',
+        'stat.skin': 'Teint',
+        'stat.skinVal': 'Clair',
+        'stat.profile': 'Profil',
+        'stat.profileVal': 'Jeune',
+        'works.kicker': '03 // archive verticale',
+        'works.title': 'Travaux',
+        'works.liveBadge': '● EN DIRECT · PHOTO & VIDÉO',
+        'works.channelsLabel': 'FICHIERS // 08 PROJETS',
+        'works.subtitle': '3 rangées de téléphones verticaux en mouvement continu indépendant du scroll. Survolez une rangée pour la mettre en pause.',
+        'works.hint': 'Cliquez sur un fichier pour voir la fiche',
+        'music.kicker': 'Univers Sonore',
+        'music.s1.title': 'À propos du projet',
+        'music.s1.p1': 'Il s’agit d’un projet musical personnel, sans limite de genre, de style ou de format.',
+        'music.s1.p2': 'L’accent est mis sur la narration, l’émotion et le concept plutôt que sur le volume de sorties.',
+        'music.s1.p3': 'La production s’appuie sur la technologie, la collaboration et l’intelligence artificielle lorsque nécessaire.',
+        'music.s1.p4': 'Sa série musicale principale est Postales del Alma, conçue en plusieurs volumes.',
+        'music.s2.title': 'Fragments d’émotion',
+        'music.s2.p1': 'Postales del Alma traduit des expériences vécues en expressions artistiques comme un langage partagé.',
+        'music.s2.p2': 'L’intention est de refléter des fragments de nombreuses histoires : moments, décisions et transitions.',
+        'music.s2.p3': 'Chaque pièce fonctionne comme une « carte postale » chargée de mémoire et de sens.',
+        'music.s3.title': 'Identité sonore',
+        'music.s3.p1': 'Le son est volontairement hybride, nourri de structures urbaines comme le trap tout en restant flexible.',
+        'music.s3.p2': 'Les décisions de production privilégient l’atmosphère, les textures et le rythme.',
+        'music.s4.title': 'Un récit en évolution',
+        'music.s4.p1': 'Conçu comme une série à long terme où chaque volume agit comme un chapitre.',
+        'music.s4.p2': 'Soutenu par la collaboration, la technologie et l’intelligence artificielle.',
+        'music.status.title': 'Statut et distribution',
+        'music.status.p1': 'Postales del Alma, Vol. I est actuellement en développement.',
+        'music.status.p2': 'Distribution officielle : Apple Music, Spotify, YouTube Music, Amazon Music, Deezer, Tidal, Pandora et SoundCloud.',
+        'music.status.p3': 'YouTube sera la principale plateforme audiovisuelle du projet.',
+        'music.trans.title': 'Transparence créative',
+        'music.trans.p1': 'Projet développé via un processus collaboratif et assisté par technologie.',
+        'music.trans.p2': 'Peut impliquer un traitement numérique avancé et des outils d’intelligence artificielle.',
+        'contact.kicker': 'demandes professionnelles uniquement',
+        'contact.title': 'Contact',
+        'contact.availability': 'Disponible pour les défilés internationaux, éditoriaux et productions audiovisuelles.',
+        'contact.copy': '[Copier]',
+        'footer.loc': 'Bogotá, CO · International',
+      },
+      it: {
+        'widget.scrollLabel': 'SCOR',
+        'widget.available': 'DISPONIBILE · MONDO',
+        'hero.tagline': 'Modello, attore e produttore.',
+        'hero.desc': 'Creatore multidisciplinare con base a Bogotá, disponibile a livello internazionale per passerelle, editoriali e produzioni audiovisive.',
+        'hero.scroll': 'Scorri per esplorare',
+        'bio.locked': 'BLOCCATO · PREMI CONTINUA',
+        'bio.unlocked': 'PRONTO · PREMI CONTINUA',
+        'bio.backBtn': 'indietro',
+        'bio.continueBtn': 'continua',
+        'bio.skipBtn': 'salta',
+        'bio.blocks': [
+          {
+            def: 'def identita_e_scopo():',
+            title: '// Identità e Scopo',
+            text: 'Jeyfero è un modello da passerella, attore e creatore multidisciplinare con base a Bogotá, con proiezione e disponibilità internazionale. La sua proposta va oltre l’estetica convenzionale: il suo vero mestiere è tradurre l’intangibile. Con piena padronanza del backstage e della tensione davanti all’obiettivo, incarna il polso emotivo dietro ogni collezione.'
+          },
+          {
+            def: 'def percorso_ed_esperienza():',
+            title: '// Percorso ed Esperienza',
+            text: 'Con oltre un anno di carriera professionale, unisce rigore da passerella, direzione commerciale e recitazione. Ha sfilato alla Bogotá Fashion Week e in passerelle editoriali a Cota. È volto ufficiale del brand sportivo TETSU e vanta crediti in una serie originale Netflix (fine 2027) e in un drama RCN (inizio 2028).'
+          },
+          {
+            def: 'def universo_creativo_e_sonoro():',
+            title: '// Universo Creativo e Sonoro',
+            text: 'Atleta per disciplina e creatore per natura, espande il suo linguaggio nel sound design e nella narrazione. Attualmente guida Postales del alma, un progetto musicale transmediale multi-volume in cui convergono generi e texture acustiche sotto un unico filo drammatico.'
+          }
+        ],
+        'pol.board': 'CASTING APERTO // BACKSTAGE',
+        'pol.title': 'Polaroid',
+        'pol.note': 'Se desideri vedere il mio lato più naturale, scrivimi e ti invierò polaroid quotidiane.',
+        'stat.height': 'Altezza',
+        'stat.weight': 'Peso',
+        'stat.top': 'Maglia',
+        'stat.pants': 'Pantaloni',
+        'stat.shoes': 'Scarpe',
+        'stat.skin': 'Carnagione',
+        'stat.skinVal': 'Chiara',
+        'stat.profile': 'Profilo',
+        'stat.profileVal': 'Giovane',
+        'works.kicker': '03 // archivio verticale',
+        'works.title': 'Lavori',
+        'works.liveBadge': '● IN DIRETTA · FOTO E VIDEO',
+        'works.channelsLabel': 'FILE // 08 PROGETTI',
+        'works.subtitle': '3 file di telefoni verticali con movimento continuo indipendente dallo scroll. Passa il cursore su una fila per metterla in pausa.',
+        'works.hint': 'Clicca su un file per vedere i dettagli',
+        'music.kicker': 'Universo Sonoro',
+        'music.s1.title': 'Sul progetto',
+        'music.s1.p1': 'Questo è un progetto musicale personale, senza limiti di genere, stile o formato.',
+        'music.s1.p2': 'L’attenzione è rivolta a narrazione, emozione e concetto più che alla quantità di uscite.',
+        'music.s1.p3': 'La produzione si avvale di tecnologia, collaborazione e intelligenza artificiale quando necessario.',
+        'music.s1.p4': 'La serie principale è Postales del Alma, concepita in più volumi.',
+        'music.s2.title': 'Frammenti di emozione',
+        'music.s2.p1': 'Postales del Alma traduce le esperienze vissute in espressione artistica come linguaggio condiviso.',
+        'music.s2.p2': 'Riflette frammenti di molte storie: momenti, decisioni e transizioni.',
+        'music.s2.p3': 'Ogni brano funziona come una “cartolina” carica di peso e memoria.',
+        'music.s3.title': 'Identità sonora',
+        'music.s3.p1': 'Il suono è intenzionalmente ibrido, nutrito di strutture urbane come il trap ma sempre flessibile.',
+        'music.s3.p2': 'La produzione privilegia atmosfera, texture e ritmo.',
+        'music.s4.title': 'Una narrativa in evoluzione',
+        'music.s4.p1': 'Concepito come una serie a lungo termine in cui ogni volume è un capitolo.',
+        'music.s4.p2': 'Supportato da collaborazione, tecnologia e intelligenza artificiale.',
+        'music.status.title': 'Stato e distribuzione',
+        'music.status.p1': 'Postales del Alma, Vol. I è attualmente in sviluppo.',
+        'music.status.p2': 'Distribuzione ufficiale: Apple Music, Spotify, YouTube Music, Amazon Music, Deezer, Tidal, Pandora e SoundCloud.',
+        'music.status.p3': 'YouTube sarà la principale piattaforma audiovisiva del progetto.',
+        'music.trans.title': 'Trasparenza creativa',
+        'music.trans.p1': 'Progetto sviluppato attraverso un processo collaborativo e assistito dalla tecnologia.',
+        'music.trans.p2': 'Può coinvolgere elaborazione digitale avanzata e strumenti di intelligenza artificiale.',
+        'contact.kicker': 'solo richieste professionali',
+        'contact.title': 'Contatto',
+        'contact.availability': 'Disponibile per passerelle internazionali, editoriali e produzioni audiovisive.',
+        'contact.copy': '[Copia]',
+        'footer.loc': 'Bogotá, CO · Internazionale',
+      }
+    };
+
+    let currentLang = 'es';
+
+    // Strict Gate-Locked Biography State
+    let bioBlockIdx = 0;
+    let bioCharCount = 0;
+    let bioCompleted = [false, false, false];
+    let bioFinished = false;
+
+    const polaroidSVGs = [
+      `<svg class="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none z-20" viewBox="0 0 200 260" fill="none"><path d="M18 130 C 18 30, 182 22, 184 128 C 186 234, 24 238, 20 132" stroke="#002BFF" stroke-width="4" stroke-linecap="round"/></svg>`,
+      `<svg class="absolute -top-6 -right-6 w-20 h-20 pointer-events-none z-20" viewBox="0 0 100 100" fill="none"><path d="M88 12 Q 55 30, 24 72" stroke="#002BFF" stroke-width="5" stroke-linecap="round"/><path d="M22 50 L24 72 L46 68" stroke="#002BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      `<svg class="absolute top-3 left-3 w-12 h-12 pointer-events-none z-20" viewBox="0 0 60 60" fill="none"><path d="M10 10 L50 50 M50 10 L10 50" stroke="#002BFF" stroke-width="5" stroke-linecap="round"/></svg>`,
+      `<svg class="absolute inset-1 w-[calc(100%-8px)] h-[calc(100%-8px)] pointer-events-none z-20" viewBox="0 0 200 260" fill="none"><path d="M12 42 L12 12 L42 12 M158 12 L188 12 L188 42 M188 218 L188 248 L158 248 M42 248 L12 248 L12 218" stroke="#002BFF" stroke-width="5" stroke-linecap="round"/></svg>`
+    ];
+
+    const polaroidsData = [
+      { id: 'pol_1', num: '#01', filename: 'polaris-01.png.jpg', label: 'Polaroid 01', rot: -4, src: 'media/polaris/polaris-01.png.jpg', isVideo: false },
+      { id: 'pol_2', num: '#02', filename: 'polaris-02.png.jpg', label: 'Polaroid 02', rot: 3, src: 'media/polaris/polaris-02.png.jpg', isVideo: false },
+      { id: 'pol_3', num: '#03', filename: 'polaris-03.png.png', label: 'Polaroid 03', rot: -2, src: 'media/polaris/polaris-03.png.png', isVideo: false },
+      { id: 'pol_4', num: '#04', filename: 'polaris-04.png.png', label: 'Polaroid 04', rot: 4, src: 'media/polaris/polaris-04.png.png', isVideo: false },
+    ];
+
+    const worksData = [
+      { id: 'w1', filename: 'work-01.mp4.mp4', src: 'media/trabajos/work-01.mp4.mp4', isVideo: true, format: 'Video MP4', project: 'Trabajo 01', year: '2027', type: 'Audiovisual', role: 'Modelo / Actor', location: 'Bogotá, Colombia' },
+      { id: 'w2', filename: 'work-02.mp4.mp4', src: 'media/trabajos/work-02.mp4.mp4', isVideo: true, format: 'Video MP4', project: 'Trabajo 02', year: '2027', type: 'Audiovisual', role: 'Modelo / Actor', location: 'Bogotá, Colombia' },
+      { id: 'w3', filename: 'work-03.png.jpg', src: 'media/trabajos/work-03.png.jpg', isVideo: false, format: 'Imagen JPG', project: 'Trabajo 03', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+      { id: 'w4', filename: 'work-04.png.jpg', src: 'media/trabajos/work-04.png.jpg', isVideo: false, format: 'Imagen JPG', project: 'Trabajo 04', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+      { id: 'w5', filename: 'work-05.png.jpeg', src: 'media/trabajos/work-05.png.jpeg', isVideo: false, format: 'Imagen JPEG', project: 'Trabajo 05', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+      { id: 'w6', filename: 'work-06.png.jpeg', src: 'media/trabajos/work-06.png.jpeg', isVideo: false, format: 'Imagen JPEG', project: 'Trabajo 06', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+      { id: 'w7', filename: 'work-07.png.jpeg', src: 'media/trabajos/work-07.png.jpeg', isVideo: false, format: 'Imagen JPEG', project: 'Trabajo 07', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+      { id: 'w8', filename: 'work-08.png.jpeg', src: 'media/trabajos/work-08.png.jpeg', isVideo: false, format: 'Imagen JPEG', project: 'Trabajo 08', year: '2027', type: 'Editorial', role: 'Modelo', location: 'Bogotá, Colombia' },
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2400);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.className = b.dataset.lang === lang
+          ? 'lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all bg-[#002BFF] text-white'
+          : 'lang-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider transition-all text-zinc-400 hover:text-white';
+      });
+      renderBioUI();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    // Gate-Locked Biography Renderer
+    function renderBioUI() {
+      const blocks = I18N[currentLang]['bio.blocks'];
+      const block = blocks[bioBlockIdx];
+      const isDone = bioCompleted[bioBlockIdx];
+
+      document.getElementById('pyDefLine').textContent = block.def;
+      document.getElementById('pyBlockTitle').textContent = block.title;
+      document.getElementById('pyTypedText').textContent = block.text.slice(0, bioCharCount);
+      document.getElementById('pyBlockIndicator').textContent = `BLOQUE 0${bioBlockIdx + 1} / 03`;
+      const pct = Math.round((bioCharCount / block.text.length) * 100);
+      document.getElementById('pyProgressBar').textContent = `${pct}%`;
+
+      const statusEl = document.getElementById('pyGateStatus');
+      if (bioFinished) {
+        statusEl.textContent = 'COMPLETADO · SCROLL LIBRE';
+        statusEl.className = 'text-[#00FF66] font-bold text-[10px]';
+      } else {
+        statusEl.textContent = isDone ? I18N[currentLang]['bio.unlocked'] : I18N[currentLang]['bio.locked'];
+        statusEl.className = isDone ? 'text-[#00FF66] font-bold text-[10px]' : 'text-zinc-400 text-[10px]';
+      }
+
+      const backBtn = document.getElementById('pyBackBtn');
+      if (bioBlockIdx > 0) {
+        backBtn.disabled = false;
+        backBtn.setAttribute('aria-disabled', 'false');
+        backBtn.className = 'px-5 py-2.5 bg-[#FF6B00] text-white border border-[#FF6B00] hover:bg-orange-500 font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all';
+      } else {
+        backBtn.disabled = true;
+        backBtn.setAttribute('aria-disabled', 'true');
+        backBtn.className = 'px-5 py-2.5 bg-[#FF6B00]/30 text-orange-200/50 border border-[#FF6B00]/40 font-mono text-xs font-bold uppercase tracking-wider cursor-not-allowed transition-all';
+      }
+
+      const btn = document.getElementById('pyContinueBtn');
+      if (isDone) {
+        btn.disabled = false;
+        btn.setAttribute('aria-disabled', 'false');
+        btn.className = 'px-5 py-2.5 bg-[#00FF66] text-black border border-[#00FF66] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all btn-ready-green';
+      } else {
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.className = 'px-5 py-2.5 bg-[#6B7280] text-zinc-200 border border-zinc-500 font-mono text-xs font-bold uppercase tracking-wider cursor-not-allowed transition-all';
+      }
+
+      const dots = document.getElementById('pyBlockDots').children;
+      for (let i = 0; i < dots.length; i++) {
+        if (bioCompleted[i]) dots[i].className = 'w-2.5 h-2.5 rounded-full bg-[#00FF66]';
+        else if (i === bioBlockIdx) dots[i].className = 'w-2.5 h-2.5 rounded-full bg-[#002BFF]';
+        else dots[i].className = 'w-2.5 h-2.5 rounded-full bg-zinc-700';
+      }
+    }
+
+    function advanceBioTyping(deltaChars) {
+      if (bioFinished) return;
+      const blocks = I18N[currentLang]['bio.blocks'];
+      const fullLen = blocks[bioBlockIdx].text.length;
+      if (bioCompleted[bioBlockIdx]) return;
+      bioCharCount = Math.min(fullLen, Math.max(0, bioCharCount + deltaChars));
+      if (bioCharCount >= fullLen) {
+        bioCompleted[bioBlockIdx] = true;
+      }
+      renderBioUI();
+    }
+
+    document.getElementById('pyBackBtn').addEventListener('click', () => {
+      if (bioBlockIdx === 0) return;
+      bioBlockIdx -= 1;
+      const blocks = I18N[currentLang]['bio.blocks'];
+      bioCharCount = blocks[bioBlockIdx].text.length;
+      bioCompleted[bioBlockIdx] = true;
+      renderBioUI();
+    });
+
+    document.getElementById('pyContinueBtn').addEventListener('click', () => {
+      if (!bioCompleted[bioBlockIdx]) return;
+      if (bioBlockIdx < 2) {
+        bioBlockIdx += 1;
+        bioCharCount = bioCompleted[bioBlockIdx]
+          ? I18N[currentLang]['bio.blocks'][bioBlockIdx].text.length
+          : 0;
+        renderBioUI();
+      } else {
+        bioFinished = true;
+        renderBioUI();
+        document.getElementById('polaroids').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('pySkipBtn').addEventListener('click', () => {
+      bioFinished = true;
+      bioCompleted = [true, true, true];
+      renderBioUI();
+      document.getElementById('polaroids').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (bioFinished) return;
+      const bio = document.getElementById('biografia');
+      const rect = bio.getBoundingClientRect();
+      const inBio = rect.top <= 80 && rect.bottom >= window.innerHeight * 0.6;
+      if (inBio && e.deltaY > 0) {
+        e.preventDefault();
+        if (!bioCompleted[bioBlockIdx]) {
+          advanceBioTyping(Math.max(14, Math.round(e.deltaY * 0.5)));
+        }
+      }
+    }, { passive: false });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (bioFinished || !e.touches.length) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      const bio = document.getElementById('biografia');
+      const rect = bio.getBoundingClientRect();
+      const inBio = rect.top <= 80 && rect.bottom >= window.innerHeight * 0.6;
+      if (inBio && dy > 6) {
+        e.preventDefault();
+        if (!bioCompleted[bioBlockIdx]) {
+          advanceBioTyping(20);
+          touchStartY = e.touches[0].clientY;
+        }
+      }
+    }, { passive: false });
+
+    // Polaroids Renderer
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroidsGrid');
+      grid.innerHTML = '';
+      polaroidsData.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card relative w-64 sm:w-60 cursor-pointer';
+        card.style.transform = `rotate(${p.rot}deg)`;
+        card.innerHTML = `
+          <div class="tape -top-2.5 ${idx % 2 === 0 ? 'left-6 -rotate-3' : 'right-6 rotate-3'}"></div>
+          ${polaroidSVGs[idx] || ''}
+          <span class="absolute -top-3 -right-2 z-20 bg-[#002BFF] text-white font-mono text-[10px] font-bold px-2 py-0.5 shadow">${p.num}</span>
+          <div class="grunge-bg aspect-[3/4] w-full overflow-hidden flex items-center justify-center relative">
+            <img src="${p.src}" alt="${p.label}" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />
+          </div>
+          <div class="pt-3 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-900">
+            <span>${p.num} // JF™</span>
+            <span>${p.label}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          openLightbox(p.src, false, `POLAROID ${p.num}`, p.label, `<div class="col-span-2 text-zinc-400">Bogotá, Colombia</div>`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Vertical iPhone Mockup Builder
+    function buildIphoneCard(w) {
+      const phone = document.createElement('div');
+      phone.className = 'iphone-frame';
+      phone.innerHTML = `
+        <div class="iphone-screen">
+          <div class="dynamic-island"><span class="dynamic-island-cam"></span></div>
+          <div class="iphone-glare"></div>
+          ${w.isVideo
+            ? `<video src="${w.src}" class="w-full h-full object-cover" autoplay loop muted playsinline onerror="this.classList.add('hidden');"></video>`
+            : `<img src="${w.src}" alt="${w.project}" class="w-full h-full object-cover" onerror="this.classList.add('hidden');" />`
+          }
+          <div class="absolute bottom-5 left-0 right-0 z-20 px-3 pointer-events-none">
+            <div class="bg-black/65 backdrop-blur-sm border border-white/10 px-2.5 py-1.5 rounded-xl">
+              <span class="font-sans text-[10px] font-semibold text-white block truncate">${w.project}</span>
+              <span class="font-mono text-[8px] text-zinc-300 block truncate">${w.year} · ${w.type}</span>
+            </div>
+          </div>
+          <div class="iphone-home-bar"></div>
+        </div>
+      `;
+      phone.addEventListener('click', () => openWorkModal(w));
+      return phone;
+    }
+
+    function renderIphoneRows() {
+      const r1 = document.getElementById('iphoneRow1');
+      const r2 = document.getElementById('iphoneRow2');
+      const r3 = document.getElementById('iphoneRow3');
+      [r1, r2, r3].forEach((r) => (r.innerHTML = ''));
+
+      [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5].forEach((i) => r1.appendChild(buildIphoneCard(worksData[i])));
+      [4, 5, 6, 7, 0, 1, 4, 5, 6, 7, 0, 1].forEach((i) => r2.appendChild(buildIphoneCard(worksData[i])));
+      [2, 3, 6, 7, 1, 5, 2, 3, 6, 7, 1, 5].forEach((i) => r3.appendChild(buildIphoneCard(worksData[i])));
+      renderChannelStrip();
+    }
+
+    function renderChannelStrip() {
+      const strip = document.getElementById('worksChannelStrip');
+      strip.innerHTML = '';
+      worksData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3 py-1.5 font-mono text-[10px] border border-[#002BFF] bg-[#002BFF]/15 text-white hover:bg-[#002BFF] transition-colors';
+        btn.textContent = `${String(idx + 1).padStart(2, '0')} · ${item.project}`;
+        btn.addEventListener('click', () => openWorkModal(item));
+        strip.appendChild(btn);
+      });
+    }
+
+    function openWorkModal(item) {
+      const specs = `
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Format</span><span class="text-white">${item.format}</span></div>
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Project</span><span class="text-white">${item.project}</span></div>
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Year</span><span class="text-white">${item.year}</span></div>
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Type</span><span class="text-white">${item.type}</span></div>
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Role</span><span class="text-white">${item.role}</span></div>
+        <div><span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Location</span><span class="text-white">${item.location}</span></div>
+      `;
+      openLightbox(item.src, item.isVideo, `${item.year} // ${item.type}`, item.project, specs);
+    }
+
+    // Lightbox
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lbImg = document.getElementById('lbImg');
+    const lbVid = document.getElementById('lbVid');
+    const lbEmpty = document.getElementById('lbEmpty');
+
+    function openLightbox(src, isVideo, kicker, title, specsHtml) {
+      lbImg.classList.add('hidden');
+      lbVid.classList.add('hidden');
+      lbEmpty.classList.add('hidden');
+      if (src) {
+        if (isVideo) {
+          lbVid.src = src;
+          lbVid.classList.remove('hidden');
+          lbVid.onerror = () => { lbVid.classList.add('hidden'); lbEmpty.classList.remove('hidden'); };
+        } else {
+          lbImg.src = src;
+          lbImg.classList.remove('hidden');
+          lbImg.onerror = () => { lbImg.classList.add('hidden'); lbEmpty.classList.remove('hidden'); };
+        }
+      } else {
+        lbEmpty.classList.remove('hidden');
+      }
+      document.getElementById('lbKicker').textContent = kicker;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbSpecs').innerHTML = specsHtml;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    });
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+    });
+
+    // Copy Email
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const email = document.getElementById('emailText').textContent.trim();
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`Copiado: ${email}`); }
+      catch (err) { showToast(email); }
+      document.body.removeChild(ta);
+    });
+
+    // Reveal & Cloud-Flight Scene Observers
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    const cloudObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('cloud-active');
+      });
+    }, { threshold: 0.18 });
+
+    window.addEventListener('load', () => {
+      renderPolaroids();
+      renderIphoneRows();
+      renderBioUI();
+      document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+      document.querySelectorAll('.cloud-scene').forEach((el) => cloudObs.observe(el));
+
+      const scrollHeader = document.getElementById('scrollBrandHeader');
+      const scrollPct = document.getElementById('scrollPct');
+      const scrollWalker = document.getElementById('scrollWalker');
+      const bioSection = document.getElementById('biografia');
+      const parallaxEls = document.querySelectorAll('.parallax-obj');
+
+      let ticking = false;
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const progress = Math.min(1, Math.max(0, y / maxScroll));
+
+        scrollPct.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
+
+        const maxWalkX = Math.max(0, vw - 110);
+        scrollWalker.style.transform = `translate3d(${(progress * maxWalkX).toFixed(1)}px, 0, 0)`;
+
+        scrollHeader.classList.toggle('active', bioSection.getBoundingClientRect().top <= vh * 0.45);
+
+        parallaxEls.forEach((el) => {
+          const speed = parseFloat(el.dataset.speed || 0);
+          const baseRot = parseFloat(el.dataset.rot || 0);
+          const rect = el.getBoundingClientRect();
+          const offset = (rect.top - vh / 2) * speed;
+          el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) rotate(${(baseRot + offset * 0.05).toFixed(1)}deg)`;
+        });
+
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      onScroll();
+    });
+  </script>
+</body>
+</html>
